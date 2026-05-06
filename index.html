@@ -1056,7 +1056,7 @@ function renderDepozite(){
     depozite.map(d=>{const now=new Date(),en=new Date(d.end),z=Math.ceil((en-now)/86400000),ex=z<0;
     return`<tr><td><b>${d.tip}</b><br><span style="font-size:10px;color:var(--muted)">${d.det}</span></td>
     <td class="mono" style="color:var(--yellow)">${fmtK(d.val)}</td>
-    <td style="color:${ex?'var(--red)':'var(--muted)';font-size:11px">${d.end}${ex?' ⚠️':z<30?` (${z}z)`:''}</td>
+    <td style="color:${ex?'var(--red)':'var(--muted)'};font-size:11px">${d.end}${ex?' ⚠️':z<30?` (${z}z)`:''}</td>
     <td class="mono" style="color:var(--accent)">${d.dob}%</td>
     <td><span class="b ${d.status==='Activ'?'bg':'br'}">${d.status}</span></td>
     <td style="display:flex;gap:3px"><button class="btn btn-g btn-sm btn-ic" onclick="editD('${d.id}')">✏️</button><button class="btn btn-d btn-sm btn-ic" onclick="delD('${d.id}')">🗑</button></td></tr>`;}).join('');
